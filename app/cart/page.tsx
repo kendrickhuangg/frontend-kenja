@@ -477,11 +477,6 @@ function CartItemRow({
         <Link href={`/products/${product.slug}`} style={styles.itemName}>
           {product.name}
         </Link>
-        {item.extraData?.find((d) => d.key === "size") && (
-          <p style={styles.itemSize}>
-            Ukuran: {item.extraData.find((d) => d.key === "size")!.value}
-          </p>
-        )}
         <p style={styles.itemPrice}>{fmt(product.price)}</p>
       </div>
 
@@ -847,13 +842,6 @@ const styles: { [key: string]: React.CSSProperties } = {
   itemPrice: {
     fontSize: "12px",
     color: "#aaa",
-  },
-  itemSize: {
-    fontSize: "11px",
-    color: "#6bc1c6",
-    fontWeight: 600,
-    margin: 0,
-    letterSpacing: "0.04em",
   },
   qtyWrap: {
     display: "flex",

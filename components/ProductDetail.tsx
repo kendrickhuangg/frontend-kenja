@@ -821,9 +821,6 @@ export default function ProductDetails({ product }: { product: ProductDetail }) 
   const [shopeeHovered, setShopeeHovered] = useState(false);
   const [addBtnHovered, setAddBtnHovered] = useState(false);
   const [addedToCart, setAddedToCart] = useState(false);
-  const [selectedSize, setSelectedSize] = useState<string>("");
-
-  const sizes = ["S", "M", "L"];
 
   const category = product.productCategories?.nodes?.[0];
   const displayPrice = product.onSale ? product.salePrice || product.price : product.price;
@@ -837,7 +834,7 @@ export default function ProductDetails({ product }: { product: ProductDetail }) 
 
   const handleAddToCart = async () => {
     try {
-      await addToCart(product.databaseId, qty, selectedSize || undefined);
+      await addToCart(product.databaseId, qty);
       setAddedToCart(true);
       window.dispatchEvent(new Event("cartUpdated"));
       setTimeout(() => setAddedToCart(false), 2500);
@@ -902,25 +899,6 @@ export default function ProductDetails({ product }: { product: ProductDetail }) 
           </div>
 
           <div style={styles.divider} />
-
-          {/* Size selector */}
-          <div style={styles.sizeSection}>
-            <p style={styles.sizeLabel}>Ukuran</p>
-            <div style={styles.sizeOptions}>
-              {sizes.map((size) => (
-                <button
-                  key={size}
-                  onClick={() => setSelectedSize(size)}
-                  style={{
-                    ...styles.sizeBtn,
-                    ...(selectedSize === size ? styles.sizeBtnActive : {}),
-                  }}
-                >
-                  {size}
-                </button>
-              ))}
-            </div>
-          </div>
 
           <div style={styles.divider} />
 
@@ -1036,11 +1014,7 @@ const styles: { [key: string]: React.CSSProperties } = {
   soldOutWrap: { display: "flex", flexDirection: "column", gap: "8px", padding: "16px", background: "#fafafa", border: "0.5px solid #ebebeb", borderRadius: "4px", marginBottom: "12px" },
   soldOutBadge: { display: "inline-block", fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", color: "#fff", background: "#888", padding: "4px 12px", borderRadius: "2px", width: "fit-content", fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" },
   soldOutText: { fontSize: "12px", color: "#aaa", fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" },
-  sizeSection: { marginBottom: "12px" },
-  sizeLabel: { fontSize: "10px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#111", marginBottom: "8px", fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" },
-  sizeOptions: { display: "flex", gap: "8px" },
-  sizeBtn: { width: "44px", height: "44px", border: "0.5px solid #e0e0e0", borderRadius: "4px", background: "#fff", color: "#111", fontSize: "12px", fontWeight: 500, cursor: "pointer", fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", transition: "all 0.15s ease", display: "flex", alignItems: "center", justifyContent: "center" },
-  sizeBtnActive: { border: "1.5px solid #111", background: "#111", color: "#fff" },
+
   cartRow: { display: "flex", gap: "8px", marginBottom: "8px" },
   qtyWrap: { display: "flex", alignItems: "center", border: "0.5px solid #e0e0e0", borderRadius: "4px", overflow: "hidden", height: "50px" },
   qtyBtn: { width: "36px", height: "100%", border: "none", background: "white", fontSize: "18px", cursor: "pointer", color: "#333" },

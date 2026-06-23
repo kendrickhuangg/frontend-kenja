@@ -194,25 +194,18 @@ async function gqlFetch(body: object) {
 }
 
 // ── addToCart ─────────────────────────────────────────────────────
-export async function addToCart(productId: number, quantity: number = 1, size?: string) {
-  const extraData = size ? [{ key: "size", value: size }] : [];
-
+export async function addToCart(productId: number, quantity: number = 1) {
   const query = `
-    mutation AddToCart($productId: Int!, $quantity: Int!, $extraData: [CartItemAttributeInput!]) {
+    mutation AddToCart($productId: Int!, $quantity: Int!) {
       addToCart(input: {
         productId: $productId
         quantity: $quantity
-        extraData: $extraData
       }) {
         cart {
           contents {
             nodes {
               key
               quantity
-              extraData {
-                key
-                value
-              }
               product {
                 node {
                   id
@@ -226,7 +219,7 @@ export async function addToCart(productId: number, quantity: number = 1, size?: 
     }
   `;
 
-  const json = await gqlFetch({ query, variables: { productId, quantity, extraData } });
+  const json = await gqlFetch({ query, variables: { productId, quantity } });
 
   if (json.errors) {
     console.error("addToCart errors:", json.errors);
@@ -323,19 +316,19 @@ export async function removeFromCart(keys: string[]) {
 
 export async function applyCoupon(code: string) {
   const mutation = `
-        mutation ApplyCoupon {
-          applyCoupon(input: { code: "${code}" }) {
-            cart {
-              subtotal
-              total
-              discountTotal
-              appliedCoupons {
-                code
-                discountAmount
-              }
-            }
+    mutation ApplyCoupon($code: String!) {
+      applyCoupon(input: { code: $code }) {
+        cart {
+          subtotal
+          total
+          discountTotal
+          appliedCoupons {
+            code
+            discountAmount
           }
         }
+      }
+    }
   `;
 
   const json = await gqlFetch({ query: mutation, variables: { code } });
@@ -344,11 +337,13 @@ export async function applyCoupon(code: string) {
 
 export async function removeCoupon(code: string) {
   const mutation = `
-  removeCoupons(input: {codes: "${code}""}) {
-    cart {
-      total
+    mutation RemoveCoupon($code: String!) {
+      removeCoupons(input: { codes: [$code] }) {
+        cart {
+          total
+        }
+      }
     }
-  }
   `;
 
   const json = await gqlFetch({ query: mutation, variables: { code } });
