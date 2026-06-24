@@ -128,76 +128,37 @@ export default function Header() {
   };
 
   return (
-    <header
-      className="main-header"
-      style={{
-        ...styles.header,
-        transform: show ? "translateY(0)" : "translateY(-100%)",
-      }}
-    >
-      {/* Left: Hamburger (mobile only — shown via CSS media query) */}
-      <button
-        ref={hamburgerRef}
-        className="header-hamburger"
-        style={styles.hamburger}
-        onClick={() => setMobileMenuOpen((o) => !o)}
-        aria-label="Menu"
-      >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          {mobileMenuOpen ? (
-            <>
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </>
-          ) : (
-            <>
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="3" y1="18" x2="21" y2="18" />
-            </>
-          )}
-        </svg>
-      </button>
-
-      {/* Mobile overlay */}
-      {mobileMenuOpen && (
-        <div style={styles.mobileOverlay} onClick={() => setMobileMenuOpen(false)} />
-      )}
-
-      {/* Mobile menu drawer */}
-      <div
-        ref={mobileMenuRef}
+    <>
+      <header
+        className="main-header"
         style={{
-          ...styles.mobileDrawer,
-          transform: mobileMenuOpen ? "translateX(0)" : "translateX(-100%)",
+          ...styles.header,
+          transform: show ? "translateY(0)" : "translateY(-100%)",
         }}
       >
-        <div style={styles.mobileDrawerHeader}>
-          <img src="/kenja_logo.png" alt="Store" style={{ height: "28px", width: "auto", objectFit: "contain" }} />
-        </div>
-        <nav style={styles.mobileNav}>
-          <button style={styles.mobileNavItem} onClick={() => handleNavClick("/")}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-            Home
-          </button>
-          <div style={styles.mobileNavDropdown}>
-            <p style={styles.mobileNavDropdownTitle}>Products</p>
-            {productItems.map((item, i) => (
-              <button key={i} style={styles.mobileNavSubItem} onClick={() => handleNavClick(item.href)}>
-                {item.label}
-              </button>
-            ))}
-          </div>
-          <button style={styles.mobileNavItem} onClick={() => handleNavClick("/about")}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            About Us
-          </button>
-          <button style={styles.mobileNavItem} onClick={() => handleNavClick("/customer-care")}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            Customer Care
-          </button>
-        </nav>
-      </div>
+        {/* Left: Hamburger (mobile only — shown via CSS media query) */}
+        <button
+          ref={hamburgerRef}
+          className="header-hamburger"
+          style={styles.hamburger}
+          onClick={() => setMobileMenuOpen((o) => !o)}
+          aria-label="Menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            {mobileMenuOpen ? (
+              <>
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </>
+            ) : (
+              <>
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </>
+            )}
+          </svg>
+        </button>
 
       {/* Center: logo + desktop nav */}
       <div style={styles.centerContainer}>
@@ -293,6 +254,47 @@ export default function Header() {
           </div>
         )}
       </div>
+    </header>
+
+      {/* Mobile overlay */}
+      {mobileMenuOpen && (
+        <div style={styles.mobileOverlay} onClick={() => setMobileMenuOpen(false)} />
+      )}
+
+      {/* Mobile menu drawer */}
+      <div
+        ref={mobileMenuRef}
+        style={{
+          ...styles.mobileDrawer,
+          transform: mobileMenuOpen ? "translateX(0)" : "translateX(-100%)",
+        }}
+      >
+        <div style={styles.mobileDrawerHeader}>
+          <img src="/kenja_logo.png" alt="Store" style={{ height: "28px", width: "auto", objectFit: "contain" }} />
+        </div>
+        <nav style={styles.mobileNav}>
+          <button style={styles.mobileNavItem} onClick={() => handleNavClick("/")}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            Home
+          </button>
+          <div style={styles.mobileNavDropdown}>
+            <p style={styles.mobileNavDropdownTitle}>Products</p>
+            {productItems.map((item, i) => (
+              <button key={i} style={styles.mobileNavSubItem} onClick={() => handleNavClick(item.href)}>
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <button style={styles.mobileNavItem} onClick={() => handleNavClick("/about")}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            About Us
+          </button>
+          <button style={styles.mobileNavItem} onClick={() => handleNavClick("/customer-care")}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Customer Care
+          </button>
+        </nav>
+      </div>
 
       <style>{`
         @media (max-width: 768px) {
@@ -305,7 +307,7 @@ export default function Header() {
           .header-hamburger { display: none !important; }
         }
       `}</style>
-    </header>
+    </>
   );
 }
 

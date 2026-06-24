@@ -107,18 +107,18 @@ function ProductCard({ product}: { product: Product}) {
         {product.name}
       </p>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 1, marginTop: 2 }}>
         {product.onSale && product.regularPrice ? (
           <>
-            <span style={{ fontSize: 12, color: "#bbb", textDecoration: "line-through", fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
+            <span style={{ fontSize: 11, color: "#999", textDecoration: "line-through", fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
               {formatRupiah(product.regularPrice)}
             </span>
-            <span style={{ fontSize: 13, fontWeight: 500, color: "#111", fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
+            <span style={{ fontSize: 14, fontWeight: 700, color: "#d82a2a", fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
               {formatRupiah(product.salePrice)}
             </span>
           </>
         ) : (
-          <span style={{ fontSize: 13, fontWeight: 400, color: "#111", fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
+          <span style={{ fontSize: 14, fontWeight: 600, color: "#111", fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
             {formatRupiah(product.price)}
           </span>
         )}
@@ -139,6 +139,7 @@ function ArrowBtn({ direction, onClick, visible, disabled }: {
       onClick={onClick}
       disabled={disabled}
       aria-label={direction === "left" ? "Previous" : "Next"}
+      className="carousel-arrow"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
@@ -181,20 +182,13 @@ interface CarouselProps {
 }
 
 export default function Carousel({ word1, word2, products}: CarouselProps) {
-  // const [products, setProducts] = useState<Product[]>([]);
-  // const [loading, setLoading] = useState(true);
-  // const [error, setError] = useState<string | null>(null);
-  // const [selected, setSelected] = useState<Product | null>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchDelta, setTouchDelta] = useState(0);
 
   const trackRef = useRef<HTMLDivElement>(null);
-
-  // useEffect(() => {
-  //   getLatestProduct()
-  //     .then((data: LatestProduct[]) => { setProducts(data.map(toProduct)); setLoading(false); })
-  //     .catch((err: Error) => { setError(err.message); setLoading(false); });
-  // }, []);
+  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
 
   const getCardPxWidth = useCallback((): number => {
     const track = trackRef.current;
@@ -205,7 +199,25 @@ export default function Carousel({ word1, word2, products}: CarouselProps) {
   const maxIndex = Math.max(0, products.length - STEP);
   const goNext = () => setCurrentIndex((p) => Math.min(p + STEP, maxIndex));
   const goPrev = () => setCurrentIndex((p) => Math.max(p - STEP, 0));
-  const translateX = -((getCardPxWidth() + GAP) * currentIndex);
+  const translateX = -((getCardPxWidth() + GAP) * currentIndex) + (touchStart !== null ? touchDelta : 0);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStart(e.touches[0].clientX);
+    setTouchDelta(0);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (touchStart === null) return;
+    setTouchDelta(e.touches[0].clientX - touchStart);
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStart === null) return;
+    if (touchDelta < -50) goNext();
+    if (touchDelta > 50) goPrev();
+    setTouchStart(null);
+    setTouchDelta(0);
+  };
 
   return (
     <>
@@ -254,12 +266,16 @@ export default function Carousel({ word1, word2, products}: CarouselProps) {
           <div style={{ overflow: "hidden" }}>
             <div
               ref={trackRef}
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
               style={{
                 display: "flex",
                 gap: GAP,
                 transform: `translateX(${translateX}px)`,
-                transition: "transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+                transition: touchStart !== null ? "none" : "transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
                 willChange: "transform",
+                cursor: "grab",
               }}
             >
               {/* {loading
@@ -300,6 +316,7 @@ export default function Carousel({ word1, word2, products}: CarouselProps) {
           .carousel-header { margin-bottom: 24px !important; gap: 10px !important; flex-wrap: wrap !important; }
           .carousel-header h2 { font-size: 24px !important; }
           .carousel-subtitle { font-size: 9px !important; }
+          .carousel-arrow { opacity: 1 !important; pointer-events: auto !important; display: flex !important; }
         }
       `}</style>
     </>
